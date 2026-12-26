@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Hacker corner — App Store</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f8f9fa;
+  --chip-bg: #f1f3f4;
+  --text: #202124;
+  --muted: #5f6368;
+  --muted-light: #70757a;
+  --green: #01875f;
+  --green-dark: #006e4d;
+  --green-soft: #e6f4ea;
+  --green-border: #b7dfc6;
+  --line: #e8eaed;
+  --line-strong: #dadce0;
+  --shadow-sm: 0 1px 3px rgba(60,64,67,.12), 0 1px 2px rgba(60,64,67,.08);
+  --shadow-md: 0 4px 16px rgba(60,64,67,.14);
+  --shadow-icon: 0 2px 8px rgba(0,0,0,.09);
+  --radius-icon: 20px;
+  --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  overflow-x: hidden;
+}
+button, input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+.hidden { display: none !important; }
+
+/* ---------- Animations ---------- */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pageInRight {
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pageInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes detailSlideUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes viewerFadeZoom {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes bannerFade {
+  from { opacity: .35; transform: scale(.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes barFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-page-home { animation: pageInLeft .28s cubic-bezier(.2,.8,.2,1); }
+.anim-page-charts { animation: pageInRight .28s cubic-bezier(.2,.8,.2,1); }
+
+/* ---------- Login Screen (Light Play Store Theme) ---------- */
+#loginScreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(180deg, #f3faf6 0%, #ffffff 48%, #f8f9fa 100%);
+  animation: fadeSlideUp .35s ease;
+}
+.login-card {
+  width: min(100%, 420px);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow-md);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.4px;
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #01875f, #34a853);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(1,135,95,.28);
+}
+.login-card h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 26px 0 6px;
+  color: var(--text);
+}
+.sub {
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 24px;
+  font-size: 14px;
+}
+.field { display: block; margin: 16px 0; }
+.field span {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 7px;
+}
+.field input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color .18s, box-shadow .18s;
+}
+.field input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(1,135,95,.14);
+}
+.primary {
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  padding: 13px 22px;
+  transition: background .16s, transform .12s;
+}
+.primary:hover { background: var(--green-dark); }
+.primary:active { transform: scale(.98); }
+.wide { width: 100%; margin-top: 10px; font-size: 15px; }
+.login-note {
+  font-size: 11px;
+  color: var(--muted-light);
+  line-height: 1.5;
+  margin-top: 18px;
+  background: var(--surface-alt);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+#error { color: #d93025; font-size: 13px; min-height: 18px; margin-top: 8px; }
+
+/* ---------- App Shell ---------- */
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  padding-bottom: 74px;
+}
+
+/* ---------- Floating Play Store Search Header ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(12px);
+  padding: 10px 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.search-row {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  background: #fff;
+  border: 1px solid #e0e2e6;
+  border-radius: 8px;
+  padding: 0 12px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .18s, border-color .18s;
+}
+.search-box:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 2px 10px rgba(1,135,95,.14);
+}
+.menu-btn {
+  border: 0;
+  background: transparent;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 19px;
+  flex-shrink: 0;
+  transition: background .15s;
+}
+.menu-btn:hover { background: var(--chip-bg); }
+.play-logo {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.play-triangle { color: var(--green); font-size: 18px; }
+@media (min-width: 720px) {
+  .play-logo { display: flex; }
+}
+.top-search {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.top-search input {
+  width: 100%;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  padding: 0 4px;
+}
+.top-search input::placeholder { color: var(--muted-light); }
+.search-icon {
+  display: none;
+  color: var(--muted);
+  font-size: 17px;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform .15s, background .15s;
+}
+.avatar:hover { background: var(--green-dark); transform: scale(1.05); }
+
+/* ---------- Underlined Top Tabs (Exact Play Store Style) ---------- */
+.top-tabs {
+  max-width: 1100px;
+  margin: 4px auto 0;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 6px;
+}
+.top-tabs::-webkit-scrollbar { display: none; }
+.pill {
+  position: relative;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  padding: 13px 2px 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color .18s;
+}
+.pill span { display: none; }
+.pill:hover { color: var(--text); }
+.pill.active {
+  color: var(--green);
+  font-weight: 600;
+}
+.pill.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--green);
+  animation: barFill .22s ease;
+  transform-origin: center;
+}
+
+/* ---------- Main Container ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 16px 26px;
+}
+
+/* ---------- Featured Banner Stage (Light / Clean) ---------- */
+.banner-stage {
+  position: relative;
+  margin: 2px 0 22px;
+}
+.banner-stage .hero {
+  display: none;
+  min-height: 165px;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 20px 22px;
+  align-items: flex-end;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+  box-shadow: var(--shadow-sm);
+}
+.banner-stage .hero.active {
+  display: flex;
+  animation: bannerFade .36s ease;
+}
+.banner-stage .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16,24,32,.86) 0%, rgba(16,24,32,.62) 55%, rgba(16,24,32,.18) 100%);
+  z-index: -1;
+}
+.banner-one { background: linear-gradient(115deg, #01875f, #26a67e 65%, #72c4a8); }
+.banner-two { background: linear-gradient(115deg, #1a73e8, #4b8ff5 62%, #8ab4f8); }
+.banner-three { background: linear-gradient(115deg, #3c4043, #5f6368 62%, #80868b); }
+.banner-art {
+  position: absolute;
+  right: 6%;
+  top: 6%;
+  font-size: 96px;
+  line-height: 1;
+  color: rgba(255,255,255,.18);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; max-width: 78%; }
+.eyebrow {
+  color: #b7f2dc;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.hero h1 {
+  font-size: clamp(20px, 4.2vw, 28px);
+  margin: 6px 0;
+  color: #fff;
+  font-weight: 600;
+}
+.hero p {
+  color: rgba(255,255,255,.88);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hero button {
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .15s;
+}
+.hero button:hover { background: var(--green-dark); }
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0 0;
+}
+.banner-dot {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  border-radius: 99px;
+  background: #dadce0;
+  padding: 0;
+  transition: width .22s ease, background .22s ease;
+}
+.banner-dot.active { width: 18px; background: var(--green); }
+
+/* ---------- Section Headings with Arrow ---------- */
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -.2px;
+  margin: 0;
+}
+.section-arrow {
+  border: 0;
+  background: transparent;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 18px;
+  transition: background .15s, transform .15s;
+}
+.section-arrow:hover { background: var(--chip-bg); transform: translateX(2px); }
+.section-caption {
+  font-size: 12px;
+  color: var(--muted);
+  margin: -6px 0 12px;
+}
+.count-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+#loadStatus {
+  font-size: 11px;
+  color: var(--muted-light);
+  margin: 2px 0 10px;
+}
+
+/* ---------- Horizontal Play Store App Rows (Home Screen) ---------- */
+.app-row-scroll {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.app-row-scroll::-webkit-scrollbar { display: none; }
+
+.app-card {
+  flex: 0 0 108px;
+  min-width: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform .16s ease, opacity .16s ease;
+}
+.app-card:active { transform: scale(.96); }
+.app-card:hover .app-icon { box-shadow: 0 4px 12px rgba(0,0,0,.14); }
+.app-icon {
+  width: 104px;
+  height: 104px;
+  flex: 0 0 104px;
+  border-radius: var(--radius-icon);
+  object-fit: cover;
+  background: linear-gradient(135deg, #e8f5ee, #d2e3fc);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: var(--green);
+  box-shadow: var(--shadow-icon);
+  border: 1px solid rgba(0,0,0,.05);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.app-info { width: 100%; min-width: 0; }
+.app-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+.app-desc {
+  display: none;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.app-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.star-inline { color: var(--muted); font-size: 10px; }
+.app-card .get { display: none; }
+
+@media (min-width: 720px) {
+  .app-card { flex: 0 0 124px; min-width: 124px; }
+  .app-icon { width: 118px; height: 118px; flex-basis: 118px; }
+  .app-name { font-size: 14px; }
+}
+
+/* ---------- Suggested Banner Row (Like Photo Bottom Section) ---------- */
+.ads-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--green);
+  border: 1.4px solid var(--green);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-right: 6px;
+  line-height: 1.35;
+}
+
+/* ---------- Top Charts Dedicated Page (Exact Match to Photo #2) ---------- */
+#topChartsPage {
+  padding-top: 4px;
+}
+.charts-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 2px 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.toggle-switch {
+  width: 38px;
+  height: 22px;
+  border-radius: 99px;
+  background: #e0e2e6;
+  position: relative;
+  border: 0;
+  padding: 0;
+  transition: background .2s;
+}
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  transition: transform .2s;
+}
+.toggle-switch.on { background: var(--green-border); }
+.toggle-switch.on::after { transform: translateX(16px); background: var(--green); }
+
+.charts-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 16px;
+  scrollbar-width: none;
+}
+.charts-pills::-webkit-scrollbar { display: none; }
+.chart-chip {
+  white-space: nowrap;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--muted);
+  border-radius: var(--radius-pill);
+  padding: 7px 15px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all .18s ease;
+}
+.chart-chip.active {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.charts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  cursor: pointer;
+  background: transparent;
+  transition: background .15s ease, transform .14s ease;
+  animation: rowFadeIn .3s ease both;
+}
+.chart-row:hover { background: var(--surface-alt); }
+.chart-row:active { transform: scale(.985); background: var(--chip-bg); }
+.chart-rank {
+  width: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.chart-row .app-icon {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 14px;
+  font-size: 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+}
+.chart-info {
+  flex: 1;
+  min-width: 0;
+}
+.chart-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+.chart-sub {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+.chart-rating {
+  font-size: 12px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ---------- Empty / Loading Skeleton ---------- */
+.empty {
+  width: 100%;
+  padding: 24px 16px;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: center;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.skeleton-card {
+  flex: 0 0 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skeleton-box {
+  background: linear-gradient(90deg, #f0f2f5 25%, #e4e7eb 50%, #f0f2f5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  border-radius: 18px;
+}
+
+/* ---------- Bottom Navigation Bar (Exact Light Play Store Style) ---------- */
+.bottom-nav {
+  position: fixed;
+  z-index: 30;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  padding: 4px max(8px, calc((100vw - 720px)/2));
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -1px 6px rgba(0,0,0,.04);
+}
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 14px;
+  transition: color .16s, transform .12s;
+}
+.nav-item:active { transform: scale(.93); }
+.nav-item .ico { font-size: 20px; line-height: 1.1; }
+.nav-item.active {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* ---------- FULL-SCREEN App Detail Page (NO SIDE GAPS!) ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  animation: detailSlideUp .26s cubic-bezier(.2,.85,.25,1);
+}
+.detail-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 56px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  border-bottom: 1px solid transparent;
+  transition: border-color .18s;
+  flex-shrink: 0;
+}
+.detail-topbar.scrolled {
+  border-bottom-color: var(--line);
+}
+.detail-icon-btn {
+  border: 0;
+  background: transparent;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: var(--text);
+  transition: background .15s;
+}
+.detail-icon-btn:hover { background: var(--chip-bg); }
+.detail-topbar-right { display: flex; align-items: center; gap: 2px; }
+
+.detail {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 20px 44px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.detail-inner {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.detail-head {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-top: 6px;
+}
+.detail-head .app-icon {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+  border-radius: 18px;
+  font-size: 30px;
+  box-shadow: var(--shadow-icon);
+}
+.detail-title-wrap { flex: 1; min-width: 0; }
+.detail-head h2 {
+  margin: 2px 0 4px;
+  font-size: clamp(22px, 5vw, 26px);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+.detail-dev {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 2px;
+}
+.detail-submeta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 3-Column Play Store Stats Strip */
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  margin: 22px 0 18px;
+  padding: 4px 0;
+}
+.stat-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 0 8px;
+  position: relative;
+}
+.stat-col:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+.stat-val {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.stat-lbl {
+  font-size: 11px;
+  color: var(--muted);
+}
+.rated-e {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Play Store Green Full-Width Install Button */
+.detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 22px;
+}
+.detail-actions .primary {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--green);
+  color: #ffffff;
+  letter-spacing: .1px;
+  box-shadow: 0 1px 2px rgba(1,135,95,.25);
+}
+.detail-actions .primary:disabled {
+  background: #dadce0;
+  color: #70757a;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.detail-actions .secondary {
+  display: none;
+}
+
+/* Screenshots Horizontal Track */
+.detail-gallery-wrap {
+  margin: 6px -20px 18px;
+  padding: 0 20px;
+}
+.detail-gallery {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 2px 0 10px;
+  scrollbar-width: none;
+}
+.detail-gallery::-webkit-scrollbar { display: none; }
+.detail-gallery img {
+  flex: 0 0 auto;
+  width: min(76vw, 310px);
+  height: 186px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  scroll-snap-align: start;
+  background: var(--surface-alt);
+  cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.detail-gallery img:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(0,0,0,.14);
+}
+
+/* Play Store Rating Block directly below Screenshots */
+.rating-below-shots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  margin: 6px 0 20px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+.rating-below-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rating-below-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stars-row {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+.star-filled { color: var(--green); }
+.star-empty { color: #dadce0; }
+.rating-below-caption {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* About this app Section */
+.detail-section {
+  margin: 18px 0 22px;
+}
+.detail-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.detail-section-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+.detail-section-head .arrow { color: var(--muted); font-size: 19px; }
+#detailDescription {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 14px;
+  white-space: pre-line;
+}
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.detail-tag {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  background: #fff;
+}
+
+/* Ratings & Reviews Breakdown (Exact Play Store Photo #3 Bottom) */
+.ratings-breakdown {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 6px 0 10px;
+}
+.rating-big-col {
+  min-width: 82px;
+  text-align: left;
+}
+.rating-big-num {
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -1.5px;
+}
+.rating-big-stars {
+  margin-top: 6px;
+  display: flex;
+  gap: 2px;
+  font-size: 14px;
+}
+.rating-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.r-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.r-bar-track {
+  flex: 1;
+  height: 9px;
+  border-radius: 99px;
+  background: #f1f3f4;
+  overflow: hidden;
+}
+.r-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--green);
+  transform-origin: left center;
+  animation: barFill .55s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Full-screen Screenshot Image Viewer */
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 48px 70px;
+}
+.image-viewer.hidden { display: none !important; }
+.image-viewer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 15px 55px rgba(0,0,0,.5);
+  animation: viewerFadeZoom .22s ease;
+}
+.viewer-close, .viewer-nav {
+  position: absolute;
+  border: 0;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  transition: background .15s;
+}
+.viewer-close:hover, .viewer-nav:hover { background: rgba(255,255,255,.28); }
+.viewer-close { right: 16px; top: 16px; }
+.viewer-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.viewer-next { right: 12px; top: 50%; transform: translateY(-50%); }
+.viewer-count {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* TV remote and keyboard focus visibility */
+:focus-visible, .tv-focus {
+  outline: 3px solid var(--green) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(1,135,95,.2) !important;
+}
+
+@media (max-width: 480px) {
+  .detail { padding: 4px 16px 40px; }
+  .detail-gallery-wrap { margin: 6px -16px 16px; padding: 0 16px; }
+  .detail-gallery img { height: 170px; }
+  .image-viewer { padding: 54px 16px 68px; }
+}
+@media (min-width: 900px) {
+  .detail-gallery img { width: 340px; height: 205px; }
+  .bottom-nav { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+
+<section id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <div class="brand"><div class="brand-mark">▶</div><span>Hacker corner</span></div>
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in once to explore apps, games and digital discoveries.</p>
+    <label class="field"><span>Email address</span><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required></label>
+    <button class="primary wide" type="submit">Sign in</button>
+    <div id="error" aria-live="polite"></div>
+    <div class="login-note">Demo sign-in for this single-file website. It stays signed in automatically on this device after you log in once. Do not enter a real or reused password.</div>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="search-row">
+      <div class="search-box">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+        <div class="play-logo"><span class="play-triangle">▶</span><span>Hacker corner</span></div>
+        <div class="top-search">
+          <span class="search-icon">⌕</span>
+          <input id="search" type="search" placeholder="Search for apps &amp; games">
+        </div>
+      </div>
+      <button class="avatar" id="accountBtn" title="Account">H</button>
+    </div>
+    <div class="top-tabs" id="topTabs">
+      <button class="pill active" data-page="home" data-category="All"><span>✦</span>For you</button>
+      <button class="pill" data-page="charts" data-category="Charts"><span>▥</span>Top charts</button>
+      <button class="pill" data-page="home" data-category="New"><span>★</span>New</button>
+      <button class="pill" data-page="home" data-category="Categories"><span>▦</span>Categories</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW (Matches Photo #1) -->
+    <div id="homePage" class="anim-page-home">
+      <section class="banner-stage" aria-label="Featured banners">
+        <article class="hero banner-one">
+          <div class="hero-content">
+            <div class="eyebrow">HACKER CORNER SPOTLIGHT</div>
+            <h1>Find your next favourite.</h1>
+            <p>Fresh discoveries, popular games and useful apps — all in one place.</p>
+            <button class="banner-action" data-scroll="latestSection">Explore new arrivals</button>
+          </div>
+          <div class="banner-art" aria-hidden="true">✦</div>
+        </article>
+        <article class="hero banner-two">
+          <div class="hero-content">
+            <div class="eyebrow">NEW &amp; TRENDING</div>
+            <h1>Something new is waiting.</h1>
+            <p>See the latest additions from the Hacker corner catalog.</p>
+            <button class="banner-action" data-scroll="latestSection">See what's new</button>
+          </div>
+          <div class="banner-art" aria-hidden="true">✧</div>
+        </article>
+        <article class="hero banner-three">
+          <div class="hero-content">
+            <div class="eyebrow">TOP CHARTS</div>
+            <h1>Explore the full collection.</h1>
+            <p>Browse every app and game published in the catalog.</p>
+            <button class="banner-action" id="openChartsFromBanner">Browse Top charts</button>
+          </div>
+          <div class="banner-art" aria-hidden="true">★</div>
+        </article>
+        <div class="banner-dots" aria-label="Banner navigation">
+          <button class="banner-dot active" data-banner="0" aria-label="Banner 1"></button>
+          <button class="banner-dot" data-banner="1" aria-label="Banner 2"></button>
+          <button class="banner-dot" data-banner="2" aria-label="Banner 3"></button>
+        </div>
+      </section>
+
+      <div class="section-row" id="latestSection">
+        <h2 class="section-title">Recommended for you</h2>
+        <button class="section-arrow" id="recArrow" type="button" aria-label="See all recommended">→</button>
+      </div>
+      <div id="latestGrid" class="app-row-scroll"><div class="empty">Loading new arrivals…</div></div>
+
+      <div class="section-row" id="topChartsSection">
+        <h2 class="section-title" id="sectionHeading">New &amp; updated apps</h2>
+        <button class="section-arrow" id="allArrow" type="button" aria-label="Open Top charts">→</button>
+      </div>
+      <div id="loadStatus">Connecting to Google Sheets…</div>
+      <div id="appGrid" class="app-row-scroll"><div class="empty">Loading apps and games…</div></div>
+
+      <div class="section-row" id="suggestedSection">
+        <h2 class="section-title"><span class="ads-badge">HC</span>Suggested for you</h2>
+        <button class="section-arrow" id="sugArrow" type="button" aria-label="See suggested apps">→</button>
+      </div>
+      <div id="suggestedGrid" class="app-row-scroll"></div>
+    </div>
+
+    <!-- DEDICATED TOP CHARTS PAGE (Matches Photo #2) -->
+    <div id="topChartsPage" class="hidden anim-page-charts">
+      <div class="charts-filter-row">
+        <span>Top rated apps &amp; games</span>
+        <span id="catalogCount" class="count-label"></span>
+      </div>
+      <div class="charts-pills" id="chartFilters">
+        <button class="chart-chip active" data-sort="top">Top free</button>
+        <button class="chart-chip" data-sort="rating">Top rated</button>
+        <button class="chart-chip" data-sort="new">Trending</button>
+      </div>
+      <div id="chartsList" class="charts-list">
+        <div class="empty">Loading Top charts…</div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="Games"><span class="ico">🎮</span>Games</button>
+    <button class="nav-item" data-tab="Apps"><span class="ico">▦</span>Apps</button>
+    <button class="nav-item" data-tab="Search"><span class="ico">⌕</span>Search</button>
+    <button class="nav-item" data-tab="Books"><span class="ico">▣</span>Books</button>
+    <button class="nav-item" data-tab="You"><span class="ico">♙</span>You</button>
+  </nav>
+</div>
+
+<!-- FULL-SCREEN APP DETAIL VIEW (Matches Photo #3, NO Side Gaps) -->
+<div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="detail-topbar" id="detailTopbar">
+    <button class="detail-icon-btn" id="closeDetail" aria-label="Back">←</button>
+    <div class="detail-topbar-right">
+      <button class="detail-icon-btn" id="detailSearchBtn" aria-label="Search">⌕</button>
+      <button class="detail-icon-btn" id="detailShareBtn" aria-label="Share">⋮</button>
+    </div>
+  </div>
+  <div class="detail" id="detailScroller">
+    <div class="detail-inner">
+      <div class="detail-head">
+        <div class="app-icon" id="detailIcon">▶</div>
+        <div class="detail-title-wrap">
+          <h2 id="detailName">App name</h2>
+          <div class="detail-dev">Hacker corner</div>
+          <div class="detail-submeta">Verified catalog · Free download</div>
+        </div>
+      </div>
+
+      <div class="detail-stats">
+        <div class="stat-col">
+          <div class="stat-val" id="detailStatRating">— ★</div>
+          <div class="stat-lbl">Rating</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-val">Free</div>
+          <div class="stat-lbl">Downloads</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-val"><span class="rated-e">E</span></div>
+          <div class="stat-lbl">Everyone</div>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <button class="primary" id="detailDownload">Install</button>
+        <button class="secondary" id="detailClose2">Close</button>
+      </div>
+
+      <div id="detailGallery" class="detail-gallery-wrap hidden">
+        <div class="detail-gallery" id="detailGalleryTrack" aria-label="App screenshots"></div>
+      </div>
+
+      <!-- Play Store Rating Block directly BELOW screenshots -->
+      <div id="ratingBelowShots" class="rating-below-shots">
+        <div class="rating-below-left">
+          <span class="rating-below-num" id="belowRatingNum">—</span>
+          <div class="stars-row" id="belowRatingStars"></div>
+        </div>
+        <span class="rating-below-caption" id="belowRatingLabel">Play Store style rating</span>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-section-head">
+          <h3>About this app</h3>
+          <span class="arrow">→</span>
+        </div>
+        <p id="detailDescription"></p>
+        <div class="detail-tags">
+          <span class="detail-tag">Hacker corner</span>
+          <span class="detail-tag">Editors' choice</span>
+          <span class="detail-tag">Verified</span>
+        </div>
+      </div>
+
+      <div class="detail-section" id="ratingsBreakdownSection">
+        <div class="detail-section-head">
+          <h3>Ratings &amp; reviews</h3>
+          <span class="arrow">→</span>
+        </div>
+        <div class="ratings-breakdown">
+          <div class="rating-big-col">
+            <div class="rating-big-num" id="bigRatingNum">—</div>
+            <div class="rating-big-stars" id="bigRatingStars"></div>
+          </div>
+          <div class="rating-bars" id="ratingBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="imageViewer" class="image-viewer hidden" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button id="imageViewerClose" class="viewer-close" aria-label="Close image">×</button>
+  <button id="imageViewerPrev" class="viewer-nav viewer-prev" aria-label="Previous image">‹</button>
+  <img id="imageViewerImage" alt="Expanded app screenshot">
+  <button id="imageViewerNext" class="viewer-nav viewer-next" aria-label="Next image">›</button>
+  <div id="imageViewerCount" class="viewer-count"></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const SHEET_ID = "11xgbpqsmTtQ185wxsj5G0zGGg9TB1i9FWLwmln2_JFs";
+  // Uses the first worksheet by default. Make the spreadsheet viewable to anyone with the link.
+  const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
+  const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
+  const $ = id => document.getElementById(id);
+
+  let catalog = [], filtered = [], activeCategory = "All", activePage = "home", chartSort = "top", selectedItem = null;
+
+  /* ---------- Bulletproof Persistent Sign-In ---------- */
+  const AUTH_KEY = "hacker_corner_signed_in";
+  const EMAIL_KEY = "hacker_corner_email";
+
+  function readCookie(name) {
+    try {
+      const m = document.cookie.match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
+      return m ? decodeURIComponent(m[1]) : "";
+    } catch (_) { return ""; }
+  }
+  function writeCookie(name, value) {
+    try {
+      document.cookie = `${name}=${encodeURIComponent(value)}; max-age=315360000; path=/; SameSite=Lax`;
+    } catch (_) {}
+  }
+  function clearCookie(name) {
+    try {
+      document.cookie = `${name}=; max-age=0; path=/; SameSite=Lax`;
+    } catch (_) {}
+  }
+  function readWindowName() {
+    try {
+      if (window.name && window.name.startsWith("HC_AUTH:")) {
+        return JSON.parse(window.name.slice(8));
+      }
+    } catch (_) {}
+    return null;
+  }
+  function writeWindowName(email) {
+    try {
+      window.name = "HC_AUTH:" + JSON.stringify({ signedIn: true, email: email || "" });
+    } catch (_) {}
+  }
+  function saveAuth(email) {
+    try { localStorage.setItem(AUTH_KEY, "1"); localStorage.setItem(EMAIL_KEY, email || ""); } catch (_) {}
+    try { sessionStorage.setItem(AUTH_KEY, "1"); sessionStorage.setItem(EMAIL_KEY, email || ""); } catch (_) {}
+    writeCookie(AUTH_KEY, "1");
+    if (email) writeCookie(EMAIL_KEY, email);
+    writeWindowName(email);
+    try {
+      if (!location.hash.includes("hc_auth=1")) {
+        history.replaceState(null, "", location.pathname + location.search + "#hc_auth=1");
+      }
+    } catch (_) {}
+  }
+  function clearAuth() {
+    try { localStorage.removeItem(AUTH_KEY); localStorage.removeItem(EMAIL_KEY); } catch (_) {}
+    try { sessionStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(EMAIL_KEY); } catch (_) {}
+    clearCookie(AUTH_KEY);
+    clearCookie(EMAIL_KEY);
+    try { if (window.name && window.name.startsWith("HC_AUTH:")) window.name = ""; } catch (_) {}
+    try {
+      if (location.hash.includes("hc_auth=1")) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    } catch (_) {}
+  }
+  function isSignedIn() {
+    try { if (localStorage.getItem(AUTH_KEY) === "1") return true; } catch (_) {}
+    try { if (sessionStorage.getItem(AUTH_KEY) === "1") return true; } catch (_) {}
+    if (readCookie(AUTH_KEY) === "1") return true;
+    const wn = readWindowName();
+    if (wn && wn.signedIn) return true;
+    if (location.hash.includes("hc_auth=1")) return true;
+    return false;
+  }
+  function getStoredEmail() {
+    try { const e = localStorage.getItem(EMAIL_KEY); if (e) return e; } catch (_) {}
+    try { const e = sessionStorage.getItem(EMAIL_KEY); if (e) return e; } catch (_) {}
+    const c = readCookie(EMAIL_KEY); if (c) return c;
+    const wn = readWindowName(); if (wn && wn.email) return wn.email;
+    return "";
+  }
+  function refreshAvatarLetter() {
+    const email = getStoredEmail();
+    $("accountBtn").textContent = email ? email.trim()[0].toUpperCase() : "H";
+  }
+
+  /* ---------- Google Sheets Parsing (Including Rating from Column K) ---------- */
+  function clean(value) {
+    if (value == null) return "";
+    if (typeof value === "object" && "v" in value) return String(value.v ?? "").trim();
+    return String(value).trim();
+  }
+  function normalizeHeader(value) {
+    return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+  function parseRating(raw) {
+    const s = clean(raw).replace(",", ".");
+    if (!s) return "";
+    const m = s.match(/([0-5](?:\.\d+)?)/);
+    if (!m) return "";
+    const num = parseFloat(m[1]);
+    if (Number.isNaN(num) || num <= 0) return "";
+    return Math.min(5, num).toFixed(1);
+  }
+  function mapRows(rows) {
+    if (!rows.length) return [];
+    const headers = rows[0].map(clean);
+    const findColumn = (patterns, fallback) => {
+      const idx = headers.findIndex(h => patterns.some(p => normalizeHeader(h).includes(p)));
+      return idx >= 0 ? idx : fallback;
+    };
+    const nameCol = findColumn(["name", "appname", "title"], 0);
+    const iconCol = findColumn(["icon", "image", "iconimagelink", "imagelink", "imageurl"], 1);
+    const descCol = findColumn(["description", "discription", "details", "about"], 2);
+    const linkCol = findColumn(["downloadlink", "download", "link", "url"], 3);
+    const slideCols = [1, 2, 3, 4, 5].map(n =>
+      findColumn([`slidephoto${n}`, `slide${n}`, `screenshot${n}`, `screen${n}`], 3 + n)
+    );
+    // Column K = index 10 (0-based: A=0 .. K=10)
+    const ratingCol = findColumn(["rating", "rate", "stars", "star", "score"], 10);
+
+    return rows.slice(1).map((row, idx) => {
+      // Check header-matched column first, then explicitly fall back to Column K (index 10)
+      const rawRating = clean(row[ratingCol]) || clean(row[10]);
+      return {
+        originalIndex: idx,
+        name: clean(row[nameCol]),
+        icon: clean(row[iconCol]),
+        description: clean(row[descCol]),
+        link: clean(row[linkCol]),
+        slidePhotos: slideCols.map(index => clean(row[index])).filter(Boolean),
+        rating: parseRating(rawRating)
+      };
+    }).filter(item => item.name);
+  }
+
+  function parseGviz(text) {
+    const start = text.indexOf("{");
+    const end = text.lastIndexOf("}");
+    if (start < 0 || end <= start) throw new Error("Unexpected Google Sheets response");
+    const data = JSON.parse(text.slice(start, end + 1));
+    const cols = (data.table?.cols || []).map(c => c.label || c.id || "");
+    const rows = (data.table?.rows || []).map(r => (r.c || []).map(cell => {
+      if (cell == null) return "";
+      return cell.v != null ? cell.v : (cell.f != null ? cell.f : "");
+    }));
+    return mapRows([cols, ...rows]);
+  }
+  function parseCSV(text) {
+    const rows = []; let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], next = text[i + 1];
+      if (quoted) {
+        if (c === '"' && next === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ',') { row.push(field); field = ""; }
+      else if (c === '\n') { row.push(field.replace(/\r$/, "")); rows.push(row); row = []; field = ""; }
+      else field += c;
+    }
+    if (field.length || row.length) { row.push(field.replace(/\r$/, "")); rows.push(row); }
+    return mapRows(rows);
+  }
+  async function fetchWithTimeout(url, ms = 12000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try {
+      const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+      if (!response.ok) throw new Error("Google Sheets returned HTTP " + response.status);
+      return await response.text();
+    } finally { clearTimeout(timer); }
+  }
+  function loadGvizJsonp(timeoutMs = 15000) {
+    return new Promise((resolve, reject) => {
+      const callbackPath = "google.visualization.Query.setResponse";
+      let finished = false;
+      const script = document.createElement("script");
+      const timer = setTimeout(() => finish(new Error("Google Sheets request timed out")), timeoutMs);
+      function finish(error, value) {
+        if (finished) return;
+        finished = true; clearTimeout(timer);
+        script.remove();
+        if (window.google?.visualization?.Query) {
+          delete window.google.visualization.Query.setResponse;
+        }
+        error ? reject(error) : resolve(value);
+      }
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = window.google.visualization.Query || {};
+      window.google.visualization.Query.setResponse = response => {
+        if (response?.status === "error") {
+          finish(new Error(response.errors?.[0]?.detailed_message || response.errors?.[0]?.message || "Google Sheets denied the request"));
+          return;
+        }
+        try {
+          const cols = (response.table?.cols || []).map(c => c.label || c.id || "");
+          const rows = (response.table?.rows || []).map(r => (r.c || []).map(cell =>
+            cell == null ? "" : (cell.v != null ? cell.v : (cell.f != null ? cell.f : ""))
+          ));
+          finish(null, mapRows([cols, ...rows]));
+        } catch (err) { finish(err); }
+      };
+      script.onerror = () => finish(new Error("Google Sheets script could not load. Check sheet sharing."));
+      script.src = `${GVIZ_URL}&tqx=out:json;responseHandler:${callbackPath}&_=${Date.now()}`;
+      document.head.appendChild(script);
+    });
+  }
+
+  function showSkeletons() {
+    const html = Array.from({ length: 4 }, () => `
+      <div class="skeleton-card">
+        <div class="skeleton-box" style="width:104px;height:104px"></div>
+        <div class="skeleton-box" style="width:88px;height:12px;border-radius:6px"></div>
+        <div class="skeleton-box" style="width:52px;height:10px;border-radius:6px"></div>
+      </div>`).join("");
+    $("latestGrid").innerHTML = html;
+    $("appGrid").innerHTML = html;
+  }
+
+  async function loadCatalog() {
+    $("loadStatus").textContent = "Connecting to Google Sheets…";
+    showSkeletons();
+    let lastError;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const loaded = await loadGvizJsonp();
+        if (!loaded.length) throw new Error("No app rows found. Check the first sheet tab and columns A–D.");
+        catalog = loaded;
+        render();
+        $("loadStatus").textContent = `✓ ${catalog.length} apps & games synced`;
+        return;
+      } catch (jsonpError) {
+        lastError = jsonpError;
+        try {
+          const raw = await fetchWithTimeout(GVIZ_URL + "&_=" + Date.now());
+          const loaded = parseGviz(raw);
+          if (!loaded.length) throw new Error("No app rows found in the first worksheet.");
+          catalog = loaded; render();
+          $("loadStatus").textContent = `✓ ${catalog.length} apps & games synced`;
+          return;
+        } catch (fetchError) {
+          lastError = fetchError;
+          try {
+            const csv = await fetchWithTimeout(CSV_URL + "&_=" + Date.now());
+            const loaded = parseCSV(csv);
+            if (!loaded.length) throw new Error("CSV returned no rows.");
+            catalog = loaded; render();
+            $("loadStatus").textContent = `✓ ${catalog.length} apps & games synced`;
+            return;
+          } catch (csvError) { lastError = csvError; }
+        }
+        if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 900 * attempt));
+      }
+    }
+    $("loadStatus").textContent = "Google Sheets could not be reached.";
+    $("appGrid").innerHTML = "";
+    $("latestGrid").innerHTML = "";
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.innerHTML = 'Your catalog did not load. Please check that the spreadsheet is shared as <b>Anyone with the link → Viewer</b>, and that the first tab contains headers in columns A–D (and rating in Column K).<br><br>After changing sharing, tap Retry.';
+    const retry = document.createElement("button");
+    retry.className = "primary"; retry.textContent = "↻ Retry Google Sheets";
+    retry.style.margin = "14px auto";
+    retry.style.display = "block";
+    retry.onclick = loadCatalog;
+    $("appGrid").append(message, retry);
+  }
+
+  /* ---------- UI Helpers ---------- */
+  function safeImageUrl(url) {
+    try { const u = new URL(url); return ["http:", "https:"].includes(u.protocol) ? u.href : ""; }
+    catch { return ""; }
+  }
+  function makeFallbackIcon() {
+    const div = document.createElement("div");
+    div.className = "app-icon";
+    div.textContent = "▶";
+    return div;
+  }
+  function createIcon(item) {
+    const safe = safeImageUrl(item.icon);
+    if (safe) {
+      const img = document.createElement("img");
+      img.className = "app-icon";
+      img.src = safe;
+      img.alt = item.name + " icon";
+      img.loading = "lazy";
+      img.onerror = () => { img.replaceWith(makeFallbackIcon()); };
+      return img;
+    }
+    return makeFallbackIcon();
+  }
+  function ratingText(item) {
+    return item.rating ? `${item.rating} ★` : "New";
+  }
+  function renderStars(container, ratingVal) {
+    container.replaceChildren();
+    const num = parseFloat(ratingVal) || 0;
+    const filledCount = Math.round(num);
+    for (let i = 1; i <= 5; i++) {
+      const span = document.createElement("span");
+      span.className = i <= filledCount ? "star-filled" : "star-empty";
+      span.textContent = "★";
+      container.appendChild(span);
+    }
+  }
+  function renderRatingBars(ratingVal) {
+    const barsEl = $("ratingBars");
+    barsEl.replaceChildren();
+    const r = parseFloat(ratingVal) || 0;
+    // Generate realistic Play Store-style distribution bars anchored to Column K rating
+    let weights;
+    if (r >= 4.5) weights = [76, 15, 5, 2, 2];
+    else if (r >= 4.0) weights = [58, 22, 10, 5, 5];
+    else if (r >= 3.5) weights = [40, 26, 18, 9, 7];
+    else if (r > 0) weights = [22, 20, 24, 18, 16];
+    else weights = [0, 0, 0, 0, 0];
+
+    [5, 4, 3, 2, 1].forEach((star, idx) => {
+      const row = document.createElement("div");
+      row.className = "r-bar-row";
+      const lbl = document.createElement("span");
+      lbl.textContent = String(star);
+      const track = document.createElement("div");
+      track.className = "r-bar-track";
+      const fill = document.createElement("div");
+      fill.className = "r-bar-fill";
+      fill.style.width = `${weights[idx]}%`;
+      fill.style.animationDelay = `${idx * 65}ms`;
+      track.appendChild(fill);
+      row.append(lbl, track);
+      barsEl.appendChild(row);
+    });
+  }
+
+  /* ---------- Cards ---------- */
+  function makeAppCard(item) {
+    const card = document.createElement("article");
+    card.className = "app-card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.appendChild(createIcon(item));
+
+    const info = document.createElement("div");
+    info.className = "app-info";
+    const name = document.createElement("div");
+    name.className = "app-name";
+    name.textContent = item.name;
+
+    const desc = document.createElement("div");
+    desc.className = "app-desc";
+    desc.textContent = item.description || "Discover this app.";
+
+    const meta = document.createElement("div");
+    meta.className = "app-meta";
+    meta.innerHTML = item.rating ? `${item.rating} <span class="star-inline">★</span>` : `New`;
+
+    info.append(name, desc, meta);
+    card.appendChild(info);
+
+    const get = document.createElement("button");
+    get.className = "get";
+    get.textContent = "View";
+    get.type = "button";
+    get.addEventListener("click", e => { e.stopPropagation(); openDetail(item); });
+    card.appendChild(get);
+
+    card.addEventListener("click", () => openDetail(item));
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(item); }
+    });
+    return card;
+  }
+
+  /* ---------- Top Charts Row (Exact Photo #2: Rank | Icon | Name + Sub + Rating) ---------- */
+  function makeChartRow(item, rank) {
+    const row = document.createElement("article");
+    row.className = "chart-row";
+    row.tabIndex = 0;
+    row.setAttribute("role", "button");
+    row.style.animationDelay = `${Math.min(rank, 12) * 28}ms`;
+
+    const rankEl = document.createElement("div");
+    rankEl.className = "chart-rank";
+    rankEl.textContent = String(rank);
+
+    const iconEl = createIcon(item);
+
+    const info = document.createElement("div");
+    info.className = "chart-info";
+    const name = document.createElement("div");
+    name.className = "chart-name";
+    name.textContent = item.name;
+    const sub = document.createElement("div");
+    sub.className = "chart-sub";
+    sub.textContent = item.description || "Hacker corner";
+    const rating = document.createElement("div");
+    rating.className = "chart-rating";
+    rating.textContent = ratingText(item);
+
+    info.append(name, sub, rating);
+    row.append(rankEl, iconEl, info);
+
+    row.addEventListener("click", () => openDetail(item));
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(item); }
+    });
+    return row;
+  }
+
+  function updateFeaturedBanners() {
+    const banners = [...document.querySelectorAll(".banner-stage .hero")];
+    const featured = catalog.slice(-3).reverse();
+    banners.forEach((banner, index) => {
+      const item = featured[index];
+      if (!item) return;
+      const photo = (item.slidePhotos || []).find(url => /^https?:\/\//i.test(url)) || item.icon;
+      if (photo && /^https?:\/\//i.test(photo)) {
+        banner.style.backgroundImage = `url("${photo.replace(/["\\]/g, "")}")`;
+      }
+      const heading = banner.querySelector("h1");
+      const description = banner.querySelector(".hero-content p");
+      const eyebrow = banner.querySelector(".eyebrow");
+      if (heading) heading.textContent = item.name;
+      if (description) description.textContent = item.description || "Discover this new addition on Hacker corner.";
+      if (eyebrow) eyebrow.textContent = "FEATURED ON HACKER CORNER";
+    });
+  }
+
+  /* ---------- Page Navigation (Home vs Dedicated Top Charts Page) ---------- */
+  function switchPage(page) {
+    activePage = page;
+    const isCharts = page === "charts";
+    $("homePage").classList.toggle("hidden", isCharts);
+    $("topChartsPage").classList.toggle("hidden", !isCharts);
+    document.querySelectorAll(".top-tabs .pill").forEach(btn => {
+      const match = (isCharts && btn.dataset.page === "charts") || (!isCharts && btn.dataset.category === activeCategory && btn.dataset.page === "home");
+      btn.classList.toggle("active", match);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    render();
+  }
+
+  function render() {
+    const q = $("search").value.trim().toLowerCase();
+    filtered = catalog.filter(item => !q || (item.name + " " + item.description).toLowerCase().includes(q));
+
+    $("sectionHeading").textContent = q ? "Search results" : "New & updated apps";
+    $("catalogCount").textContent = `${filtered.length} apps`;
+
+    // Home Row 1: Recommended for you (newest arrivals)
+    const latest = catalog.slice(-10).reverse().filter(item =>
+      !q || (item.name + " " + item.description).toLowerCase().includes(q)
+    );
+    const latestGrid = $("latestGrid");
+    latestGrid.replaceChildren();
+    if (!latest.length) latestGrid.innerHTML = '<div class="empty">No matching apps found.</div>';
+    else latest.forEach(item => latestGrid.appendChild(makeAppCard(item)));
+
+    // Home Row 2: New & updated / All catalog
+    const grid = $("appGrid");
+    grid.replaceChildren();
+    if (!filtered.length) grid.innerHTML = '<div class="empty">No matching apps or games found in the catalog.</div>';
+    else filtered.forEach(item => grid.appendChild(makeAppCard(item)));
+
+    // Home Row 3: Suggested for you (sorted by highest rating from Column K)
+    const suggested = [...filtered]
+      .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0))
+      .slice(0, 10);
+    const sugGrid = $("suggestedGrid");
+    sugGrid.replaceChildren();
+    suggested.forEach(item => sugGrid.appendChild(makeAppCard(item)));
+
+    // Dedicated Top Charts Page (Exact Photo #2)
+    let chartItems = [...filtered];
+    if (chartSort === "rating") {
+      chartItems.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+    } else if (chartSort === "new") {
+      chartItems.reverse();
+    }
+    const chartsList = $("chartsList");
+    chartsList.replaceChildren();
+    if (!chartItems.length) chartsList.innerHTML = '<div class="empty">No matching apps in Top charts.</div>';
+    else chartItems.forEach((item, idx) => chartsList.appendChild(makeChartRow(item, idx + 1)));
+
+    updateFeaturedBanners();
+  }
+
+  /* ---------- Full-Screen Screenshot Viewer ---------- */
+  let viewerPhotos = [], viewerIndex = 0;
+  function showViewer(index) {
+    if (!viewerPhotos.length) return;
+    viewerIndex = (index + viewerPhotos.length) % viewerPhotos.length;
+    $("imageViewerImage").src = viewerPhotos[viewerIndex];
+    $("imageViewerCount").textContent = `${viewerIndex + 1} / ${viewerPhotos.length}`;
+    $("imageViewer").classList.remove("hidden");
+  }
+  function closeViewer() { $("imageViewer").classList.add("hidden"); }
+  $("imageViewerClose").onclick = closeViewer;
+  $("imageViewer").addEventListener("click", e => { if (e.target === $("imageViewer")) closeViewer(); });
+  $("imageViewerPrev").onclick = () => showViewer(viewerIndex - 1);
+  $("imageViewerNext").onclick = () => showViewer(viewerIndex + 1);
+  document.addEventListener("keydown", e => {
+    if ($("imageViewer").classList.contains("hidden")) {
+      if (e.key === "Escape" && !$("detailModal").classList.contains("hidden")) closeDetail();
+      return;
+    }
+    if (e.key === "Escape") closeViewer();
+    if (e.key === "ArrowLeft") showViewer(viewerIndex - 1);
+    if (e.key === "ArrowRight") showViewer(viewerIndex + 1);
+  });
+
+  /* ---------- Full-Screen App Detail Page ---------- */
+  function openDetail(item) {
+    selectedItem = item;
+    $("detailName").textContent = item.name;
+    $("detailDescription").textContent = item.description || "No description provided.";
+
+    // Rating fetched from Column K
+    const hasRating = Boolean(item.rating);
+    $("detailStatRating").textContent = hasRating ? `${item.rating} ★` : "New";
+    $("belowRatingNum").textContent = hasRating ? item.rating : "—";
+    $("bigRatingNum").textContent = hasRating ? item.rating : "—";
+    $("belowRatingLabel").textContent = hasRating ? "Verified rating" : "No rating yet";
+    renderStars($("belowRatingStars"), item.rating);
+    renderStars($("bigRatingStars"), item.rating);
+    renderRatingBars(item.rating);
+
+    // Screenshots
+    const galleryWrap = $("detailGallery"), galleryTrack = $("detailGalleryTrack");
+    galleryTrack.replaceChildren();
+    const photos = (item.slidePhotos || []).map(safeImageUrl).filter(Boolean);
+    viewerPhotos = photos;
+    if (photos.length) {
+      photos.forEach((url, index) => {
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = `${item.name} screenshot ${index + 1}`;
+        image.loading = "eager";
+        image.draggable = false;
+        image.tabIndex = 0;
+        image.addEventListener("click", () => showViewer(index));
+        image.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showViewer(index); }
+        });
+        galleryTrack.appendChild(image);
+      });
+      galleryWrap.classList.remove("hidden");
+    } else {
+      galleryWrap.classList.add("hidden");
+    }
+
+    $("detailIcon").replaceWith(createIcon(item));
+    const icon = document.querySelector(".detail-head .app-icon");
+    if (icon) icon.id = "detailIcon";
+
+    const validLink = /^https?:\/\//i.test(item.link);
+    $("detailDownload").disabled = !validLink;
+    $("detailDownload").textContent = validLink ? "Install" : "Link unavailable";
+    $("detailDownload").onclick = () => {
+      if (validLink) window.open(item.link, "_blank", "noopener,noreferrer");
+      else alert("A valid download link is not available for this app.");
+    };
+
+    $("detailModal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    $("detailScroller").scrollTop = 0;
+    $("detailTopbar").classList.remove("scrolled");
+    $("closeDetail").focus();
+  }
+
+  function closeDetail() {
+    $("detailModal").classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+  $("closeDetail").onclick = closeDetail;
+  $("detailClose2").onclick = closeDetail;
+  $("detailSearchBtn").onclick = () => {
+    closeDetail();
+    $("search").focus();
+    $("search").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  $("detailShareBtn").onclick = async () => {
+    if (!selectedItem) return;
+    if (navigator.share) {
+      try { await navigator.share({ title: selectedItem.name, text: selectedItem.description, url: selectedItem.link || location.href }); } catch (_) {}
+    } else {
+      alert(`${selectedItem.name}\n${selectedItem.link || ""}`);
+    }
+  };
+  $("detailScroller").addEventListener("scroll", () => {
+    $("detailTopbar").classList.toggle("scrolled", $("detailScroller").scrollTop > 12);
+  });
+
+  /* ---------- Event Listeners ---------- */
+  $("search").addEventListener("input", () => {
+    if (activePage === "charts") render();
+    else render();
+  });
+
+  $("topTabs").addEventListener("click", e => {
+    const btn = e.target.closest("[data-page]");
+    if (!btn) return;
+    activeCategory = btn.dataset.category || "All";
+    switchPage(btn.dataset.page);
+  });
+
+  $("chartFilters").addEventListener("click", e => {
+    const btn = e.target.closest("[data-sort]");
+    if (!btn) return;
+    chartSort = btn.dataset.sort;
+    document.querySelectorAll(".chart-chip").forEach(c => c.classList.toggle("active", c === btn));
+    render();
+  });
+
+  $("allArrow")?.addEventListener("click", () => { activeCategory = "Charts"; switchPage("charts"); });
+  $("recArrow")?.addEventListener("click", () => { chartSort = "new"; activeCategory = "Charts"; switchPage("charts"); });
+  $("sugArrow")?.addEventListener("click", () => { chartSort = "rating"; activeCategory = "Charts"; switchPage("charts"); });
+  $("openChartsFromBanner")?.addEventListener("click", () => { activeCategory = "Charts"; switchPage("charts"); });
+
+  $("menuBtn")?.addEventListener("click", () => {
+    activeCategory = "All";
+    switchPage("home");
+  });
+
+  function showBanner(index) {
+    const banners = [...document.querySelectorAll(".banner-stage .hero")];
+    const dots = [...document.querySelectorAll(".banner-dot")];
+    banners.forEach((el, i) => el.classList.toggle("active", i === index));
+    dots.forEach((el, i) => el.classList.toggle("active", i === index));
+  }
+  showBanner(0);
+  document.querySelectorAll(".banner-dot").forEach(dot => dot.addEventListener("click", () => showBanner(Number(dot.dataset.banner))));
+  document.querySelectorAll(".banner-action[data-scroll]").forEach(btn => btn.addEventListener("click", () => $(btn.dataset.scroll)?.scrollIntoView({ behavior: "smooth", block: "start" })));
+  let bannerIndex = 0;
+  setInterval(() => { bannerIndex = (bannerIndex + 1) % 3; showBanner(bannerIndex); }, 6500);
+
+  document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn));
+    const tab = btn.dataset.tab;
+    if (tab === "Search") {
+      switchPage("home");
+      $("search").focus();
+      $("search").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (tab === "Games") {
+      activeCategory = "All";
+      switchPage("home");
+    } else if (tab === "Apps") {
+      activeCategory = "Charts";
+      switchPage("charts");
+    } else if (tab === "You") {
+      const email = getStoredEmail();
+      alert(email ? `Signed in as ${email} on Hacker corner.` : "You are signed in to Hacker corner.");
+    } else {
+      alert("Books section is ready for future catalog entries.");
+    }
+  }));
+
+  $("accountBtn").onclick = () => {
+    const email = getStoredEmail();
+    if (confirm(`Signed in${email ? " as " + email : ""}.\n\nDo you want to sign out of Hacker corner?`)) {
+      clearAuth();
+      location.reload();
+    }
+  };
+
+  $("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const email = $("email").value.trim(), password = $("password").value;
+    if (!email || !password) { $("error").textContent = "Enter your email and password to continue."; return; }
+    saveAuth(email);
+    refreshAvatarLetter();
+    $("loginScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    loadCatalog();
+  });
+
+  // TV remote and keyboard navigation. Enter/OK activates focused controls.
+  const focusable = 'button:not(:disabled),input:not(:disabled),a[href],[role="button"],[tabindex]:not([tabindex="-1"])';
+  function visibleTargets() {
+    return [...document.querySelectorAll(focusable)].filter(el => {
+      const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+      return !el.closest(".hidden") && s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0;
+    });
+  }
+  function focusTarget(el) {
+    document.querySelectorAll(".tv-focus").forEach(x => x.classList.remove("tv-focus"));
+    if (!el) return;
+    el.classList.add("tv-focus"); el.focus({ preventScroll: true });
+    el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+  }
+  document.addEventListener("keydown", e => {
+    const map = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+    const dir = map[e.key]; if (!dir) return;
+    if (document.activeElement === $("search") && (dir === "left" || dir === "right")) return;
+    e.preventDefault();
+    const list = visibleTargets(); if (!list.length) return;
+    const cur = document.activeElement, cr = cur.getBoundingClientRect?.();
+    if (!cr || !list.includes(cur)) { focusTarget(list[0]); return; }
+    const cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2; let best = null, score = Infinity;
+    list.forEach(el => {
+      if (el === cur) return;
+      const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, dx = x - cx, dy = y - cy;
+      let p, c;
+      if (dir === "right") { if (dx <= 2) return; p = dx; c = Math.abs(dy); }
+      else if (dir === "left") { if (dx >= -2) return; p = -dx; c = Math.abs(dy); }
+      else if (dir === "down") { if (dy <= 2) return; p = dy; c = Math.abs(dx); }
+      else { if (dy >= -2) return; p = -dy; c = Math.abs(dx); }
+      const sc = p + c * 2;
+      if (sc < score) { score = sc; best = el; }
+    });
+    if (best) focusTarget(best);
+    else window.scrollBy({ top: dir === "down" ? 300 : dir === "up" ? -300 : 0, left: dir === "right" ? 260 : dir === "left" ? -260 : 0, behavior: "smooth" });
+  }, true);
+
+  document.addEventListener("pointerover", e => {
+    const el = e.target.closest?.(focusable); if (!el || el.closest(".hidden")) return;
+    document.querySelectorAll(".tv-focus").forEach(x => x.classList.remove("tv-focus"));
+    el.classList.add("tv-focus");
+  }, true);
+  document.addEventListener("pointerout", e => {
+    const el = e.target.closest?.(focusable); if (el && !el.contains(e.relatedTarget)) el.classList.remove("tv-focus");
+  }, true);
+
+  // Auto-login if signed in previously via any storage layer
+  if (isSignedIn()) {
+    refreshAvatarLetter();
+    $("loginScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    loadCatalog();
+  }
+})();
+</script>
+</body>
+</html>
